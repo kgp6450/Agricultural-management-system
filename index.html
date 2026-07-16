@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agricultural Management System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Shared shell -->
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar">
+      <div class="sidebar-brand">
+        
+        
+      <div class="sidebar-title">
+    <img src="agroicon.png" alt="AgroEmpire" width="75" height="70" align="middle">
+    AgroEmpire-Dzorwulu
+</div>
+     <div class="subtitle">Field • Crops • Tasks • Inventory</div>
+      </div>
+
+     
+
+      
+
+    <div id="sidebarOverlay" class="sidebar-overlay" hidden></div>
+    <aside id="sidebar-drawer" class="sidebar-drawer" aria-label="Navigation drawer">
+      <nav class="sidebar-nav" aria-label="Primary">
+        <a href="#" data-route="dashboard" class="nav-item">🏠 Dashboard</a>
+        <a href="crops.html" data-route="crops" class="nav-item">🌾 Crops</a>
+        <a href="#" data-route="plots" class="nav-item">🗺️ Fields</a>
+        <a href="animals.html" data-route="animals" class="nav-item">🐐 Animals</a>
+        <a href="#" data-route="inventory" class="nav-item">📦 Inventory</a>
+        <a href="#" data-route="tasks" class="nav-item">✅ Tasks</a>
+        <a href="#" data-route="reports" class="nav-item">📊 Reports</a>
+        <a href="#" data-route="calendar" class="nav-item">📅 Calendar</a>
+        <a href="#" data-route="notes" class="nav-item">📝 Notes</a>
+        <a href="#" data-route="settings" class="nav-item">⚙️ Settings</a>
+        <a href="#" data-route="profile" class="nav-item">👤 Profile</a>
+        <a href="#" data-route="help" class="nav-item">❓ Help</a>
+      </nav>
+    </aside>
+
+    <div class="main">
+      <!-- Shared header (keeps legacy Export/Import/Reset IDs) -->
+      <header class="topbar" role="banner">
+        <div class="brand">
+          
+          <div>
+            <div class="title">AgroEmpire-Dzorwulu</div>
+            <div class="subtitle">Field • Crops • Tasks • Inventory</div>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <div class="theme-select">
+            <label class="small" for="themeSelect">Theme</label>
+            <select id="themeSelect" class="theme-dropdown" aria-label="Select theme">
+              <option value="dark">🌙 Dark</option>
+              <option value="light">☀️ Light</option>
+              <option value="nature">🌿 Nature</option>
+              <option value="ocean">🌊 Ocean</option>
+              <option value="sunset">🌅 Sunset</option>
+              <option value="lavender">🌸 Lavender</option>
+              <option value="midnight">⚫ Midnight</option>
+              <option value="earth">🟤 Earth</option>
+            </select>
+          </div>
+
+          <button id="btnExport" class="btn ghost">Export data</button>
+          <button id="btnImport" class="btn ghost">Import data</button>
+          <input id="fileImport" type="file" accept="application/json" hidden />
+          <button id="btnReset" class="btn danger">Reset</button>
+        </div>
+      </header>
+
+      <!-- Shared content: legacy markup preserved so existing app.js bindings work -->
+      <main class="container">
+        <!-- Dashboard section -->
+        <section id="page-dashboard" class="page" aria-label="Dashboard">
+          <section class="grid" aria-label="Dashboard">
+            <div class="card summary">
+              <h2>Overview</h2>
+              <div class="stats">
+                <div class="stat"><div class="stat-value" id="statCrops">0</div><div class="stat-label">Crops</div></div>
+                <div class="stat"><div class="stat-value" id="statPlots">0</div><div class="stat-label">Fields/Plots</div></div>
+                <div class="stat"><div class="stat-value" id="statTasks">0</div><div class="stat-label">Tasks</div></div>
+                <div class="stat"><div class="stat-value" id="statItems">0</div><div class="stat-label">Inventory items</div></div>
+              </div>
+              <div class="divider"></div>
+              <div class="due"><h3>Due soon</h3><div class="due-list" id="dueList" aria-live="polite"></div></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2>Upcoming tasks</h2>
+                <div class="pill" id="taskFilterPill">Filter: All</div>
+              </div>
+              <div class="filters" role="group" aria-label="Task filter">
+                <button class="chip is-active" data-filter="all">All</button>
+                <button class="chip" data-filter="next7">Next 7 days</button>
+                <button class="chip" data-filter="overdue">Overdue</button>
+              </div>
+              <div class="task-list" id="taskList"></div>
+            </div>
+          </section>
+
+          <!-- Hidden legacy sections to keep CRUD working across navigation routes -->
+          <div class="sr-only" aria-hidden="true">
+            <div id="page-crops"></div>
+            <div id="page-plots"></div>
+            <div id="page-animals"></div>
+            <div id="page-inventory"></div>
+            <div id="page-tasks"></div>
+            <div id="page-notes"></div>
+            <div id="page-reports"></div>
+            <div id="page-calendar"></div>
+            <div id="page-settings"></div>
+            <div id="page-profile"></div>
+            <div id="page-help"></div>
+          </div>
+        </section>
+
+        <!-- Legacy markup (always present for app.js; visibility controlled by page sections in future pages) -->
+        <section id="page-crops" class="page" hidden>
+          <section class="grid" aria-label="Crops">
+            <div class="card">
+              <h2>Crops</h2>
+              <form id="cropForm" class="form" autocomplete="off">
+                <div class="row">
+                  <div class="field"><label for="cropName">Crop name</label><input id="cropName" required placeholder="e.g., Maize" /></div>
+                  <div class="field"><label for="cropVariety">Variety (optional)</label><input id="cropVariety" placeholder="e.g., Hybrid 302" /></div>
+                </div>
+                <div class="row">
+                  <div class="field"><label for="cropSeason">Season</label><select id="cropSeason" required><option value="">Select...</option><option>Rainy</option><option>Dry</option><option>All year</option></select></div>
+                  <div class="field"><label for="cropNotes">Notes (optional)</label><input id="cropNotes" placeholder="e.g., needs irrigation" /></div>
+                </div>
+                <input type="hidden" id="cropId" />
+                <div class="actions"><button class="btn" type="submit">Save crop</button><button class="btn ghost" id="btnCropCancel" type="button">Cancel</button></div>
+              </form>
+              <div class="divider"></div>
+              <div class="table-wrap"><table class="table" aria-label="Crops table"><thead><tr><th>Name</th><th>Variety</th><th>Season</th><th>Notes</th><th style="width: 160px;">Actions</th></tr></thead><tbody id="cropTableBody"></tbody></table></div>
+            </div>
+
+            <div class="card">
+              <h2>Fields / Plots</h2>
+              <form id="plotForm" class="form" autocomplete="off">
+                <div class="row">
+                  <div class="field"><label for="plotName">Field / Plot name</label><input id="plotName" required placeholder="e.g., Plot A" /></div>
+                  <div class="field"><label for="plotSize">Size (optional)</label><input id="plotSize" placeholder="e.g., 2 acres" /></div>
+                </div>
+                <div class="row">
+                  <div class="field"><label for="plotLocation">Location (optional)</label><input id="plotLocation" placeholder="e.g., North farm" /></div>
+                  <div class="field"><label for="plotCrop">Currently planned crop</label><select id="plotCrop"><option value="">None</option></select></div>
+                </div>
+                <div class="row">
+                  <div class="field"><label for="plotNotes">Notes (optional)</label><input id="plotNotes" placeholder="e.g., near river" /></div>
+                </div>
+                <input type="hidden" id="plotId" />
+                <div class="actions"><button class="btn" type="submit">Save plot</button><button class="btn ghost" id="btnPlotCancel" type="button">Cancel</button></div>
+              </form>
+              <div class="divider"></div>
+              <div class="table-wrap"><table class="table" aria-label="Plots table"><thead><tr><th>Plot</th><th>Size</th><th>Location</th><th>Crop</th><th>Notes</th><th style="width: 160px;">Actions</th></tr></thead><tbody id="plotTableBody"></tbody></table></div>
+            </div>
+          </section>
+        </section>
+
+        <section id="page-animals" class="page" hidden>
+          <!-- Keep full legacy animals + notes section so bindings exist -->
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span class="dot">•</span>
+        <span>Agro Empire Ltd.</span>
+        <span class="dot">•</span>
+        <span class="muted">Farming with a Purpose</span>
+      </footer>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
